@@ -1,0 +1,37 @@
+html.bhaivatech-demo {
+	--dvi-brand: #1755c6;
+	--dvi-brand-hover: #10439e;
+	--dvi-brand-focus: #2475df;
+	--dvi-selection: #eaf2ff;
+	--dvi-selection-text: #174aa8;
+}
+
+html.bhaivatech-demo[data-theme="dark"] {
+	--dvi-brand-focus: #81baff;
+	--dvi-selection: #203a64;
+	--dvi-selection-text: #c3ddff;
+}
+
+.bhaivatech-demo .btn-primary:not(:disabled):not(.disabled) {
+	background-color: var(--dvi-brand);
+	border-color: var(--dvi-brand);
+	color: #fff;
+}
+
+.bhaivatech-demo .btn-primary:not(:disabled):not(.disabled):is(:hover, :active) {
+	background-color: var(--dvi-brand-hover);
+	border-color: var(--dvi-brand-hover);
+}
+
+.bhaivatech-demo .active-sidebar {
+	background-color: var(--dvi-selection);
+}
+
+.bhaivatech-demo .active-sidebar .item-anchor {
+	color: var(--dvi-selection-text);
+}
+
+.bhaivatech-demo :is(a, button, input, select, textarea):focus-visible {
+	outline: 2px solid var(--dvi-brand-focus);
+	outline-offset: 2px;
+}

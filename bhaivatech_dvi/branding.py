@@ -7,6 +7,7 @@ def apply_demo_launchers(bootinfo):
     if not demo_user or frappe.session.user != demo_user:
         return
 
+    bootinfo["bhaivatech_dvi_theme"] = True
     logo = frappe.conf.get("bhaivatech_dvi_logo_url")
     navbar = bootinfo.get("navbar_settings")
     if logo and navbar is not None:
