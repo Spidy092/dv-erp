@@ -5,5 +5,5 @@ app_description = "Client-scoped launcher branding for The Divine Interiors ERP"
 
 boot_session = ["bhaivatech_dvi.branding.apply_demo_launchers"]
 
-app_include_css = "/assets/bhaivatech_dvi/css/demo-theme.css"
-app_include_js = "/assets/bhaivatech_dvi/js/demo-theme.js"
+app_include_css = "/files/bhaivatech-demo-theme-v1.css"
+app_include_js = "/files/bhaivatech-demo-theme-v1.js"
