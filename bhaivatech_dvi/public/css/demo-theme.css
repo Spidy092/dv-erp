@@ -35,3 +35,78 @@ html.bhaivatech-demo[data-theme="dark"] {
 	outline: 2px solid var(--dvi-brand-focus);
 	outline-offset: 2px;
 }
+
+html.bhaivatech-demo {
+	--dvi-row-hover: #f0f6ff;
+	--dvi-table-heading: #eaf1fa;
+	--dvi-table-heading-text: #293c57;
+	--dvi-draft-bg: #edf0f4;
+	--dvi-draft-text: #394860;
+	--dvi-paid-bg: #e1f6e9;
+	--dvi-paid-text: #12623a;
+	--dvi-overdue-bg: #fee9eb;
+	--dvi-overdue-text: #962b3b;
+}
+
+html.bhaivatech-demo[data-theme="dark"] {
+	--dvi-row-hover: #192d48;
+	--dvi-table-heading: #24374f;
+	--dvi-table-heading-text: #dce8f8;
+	--dvi-draft-bg: #374458;
+	--dvi-draft-text: #e5edf8;
+	--dvi-paid-bg: #1d4434;
+	--dvi-paid-text: #b3edcc;
+	--dvi-overdue-bg: #542b37;
+	--dvi-overdue-text: #ffcad2;
+}
+
+.bhaivatech-demo :is(.list-row-head, .list-row-head .level-right, .dt-cell--header) {
+	background-color: var(--dvi-table-heading);
+	color: var(--dvi-table-heading-text);
+}
+
+.bhaivatech-demo :is(.list-row-head .list-row-col, .list-row-head .list-subject, .dt-cell--header .dt-cell__content) {
+	color: var(--dvi-table-heading-text);
+	font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.bhaivatech-demo .list-row-container:has(> .list-row):hover,
+	.bhaivatech-demo .list-row-container:has(> .list-row):hover .level-right,
+	.bhaivatech-demo .dt-scrollable .dt-row:hover .dt-cell {
+		background-color: var(--dvi-row-hover);
+	}
+}
+
+.bhaivatech-demo .list-row .es-badge:is([data-filter="docstatus,=,0"], [data-filter="status,=,Draft"]) {
+	--dvi-status-bg: var(--dvi-draft-bg);
+	--dvi-status-text: var(--dvi-draft-text);
+}
+
+.bhaivatech-demo .list-row .es-badge:is([data-filter="docstatus,=,1"], [data-filter="status,=,Submitted"]) {
+	--dvi-status-bg: var(--dvi-selection);
+	--dvi-status-text: var(--dvi-selection-text);
+}
+
+.bhaivatech-demo .list-row .es-badge[data-filter="status,=,Paid"] {
+	--dvi-status-bg: var(--dvi-paid-bg);
+	--dvi-status-text: var(--dvi-paid-text);
+}
+
+.bhaivatech-demo .list-row .es-badge[data-filter="status,=,Overdue"] {
+	--dvi-status-bg: var(--dvi-overdue-bg);
+	--dvi-status-text: var(--dvi-overdue-text);
+}
+
+.bhaivatech-demo .list-row .es-badge:is(
+	[data-filter="docstatus,=,0"],
+	[data-filter="docstatus,=,1"],
+	[data-filter="status,=,Draft"],
+	[data-filter="status,=,Submitted"],
+	[data-filter="status,=,Paid"],
+	[data-filter="status,=,Overdue"]
+) {
+	background-color: var(--dvi-status-bg);
+	color: var(--dvi-status-text);
+	font-weight: 600;
+}
