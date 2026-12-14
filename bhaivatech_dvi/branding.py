@@ -8,8 +8,11 @@ def apply_demo_launchers(bootinfo):
         return
 
     logo = frappe.conf.get("bhaivatech_dvi_logo_url")
-    if logo and bootinfo.get("navbar_settings") is not None:
-        bootinfo["navbar_settings"] = {**bootinfo["navbar_settings"], "app_logo": logo}
+    navbar = bootinfo.get("navbar_settings")
+    if logo and navbar is not None:
+        if hasattr(navbar, "as_dict"):
+            navbar = navbar.as_dict()
+        bootinfo["navbar_settings"] = {**navbar, "app_logo": logo}
 
     workspace = (bootinfo.get("user") or {}).get("default_workspace")
     for app in bootinfo.get("app_data", []):
