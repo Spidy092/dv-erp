@@ -1,4 +1,5 @@
 import frappe
+from frappe.utils import get_url_to_workspace
 
 
 def apply_demo_launchers(bootinfo):
@@ -10,9 +11,12 @@ def apply_demo_launchers(bootinfo):
     if logo and bootinfo.get("navbar_settings") is not None:
         bootinfo["navbar_settings"] = {**bootinfo["navbar_settings"], "app_logo": logo}
 
+    workspace = (bootinfo.get("user") or {}).get("default_workspace")
     for app in bootinfo.get("app_data", []):
         if app.get("app_name") == "erpnext":
             app["app_title"] = "Divine ERP"
+            if workspace:
+                app["app_route"] = get_url_to_workspace(workspace["name"], workspace["public"])
             if logo:
                 app["app_logo_url"] = logo
         elif app.get("app_name") == "frappe":
